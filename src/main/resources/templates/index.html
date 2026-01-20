@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Duralux || Dashboard</title>
+    <base th:href="@{/}">
+
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendors/css/vendors.min.css" />
+    <link rel="stylesheet" href="assets/vendors/css/daterangepicker.min.css" />
+    <link rel="stylesheet" href="assets/css/theme.min.css" />
+</head>
+
+<body>
+    <div th:replace="layout/sidebar :: common-sidebar"></div>
+    <div th:replace="layout/header :: common-header"></div>
+    <main  class="nxl-container">
+        <div th:replace="layout/main :: common-main"></div>
+        <div th:replace="layout/footer :: common-footer"></div>
+    </main>
+
+
+      <!--! BEGIN: Vendors JS !-->
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <!-- vendors.min.js {always must need to be top} -->
+    <script src="assets/vendors/js/daterangepicker.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/vendors/js/apexcharts.min.js"></script>
+    <script src="assets/vendors/js/circle-progress.min.js"></script>
+    <!--! END: Vendors JS !-->
+    <!--! BEGIN: Apps Init  !-->
+    <script src="assets/js/common-init.min.js"></script>
+    <script src="assets/js/dashboard-init.min.js"></script>
+    <!--! END: Apps Init !-->
+    <!--! BEGIN: Theme Customizer  !-->
+    <script src="assets/js/theme-customizer-init.min.js"></script>
+    <script>
+function confirmDelete(el) {
+    const nik = el.getAttribute("data-nik");
+
+    Swal.fire({
+        title: 'Yakin mau hapus?',
+        text: 'Data pegawai akan dihapus permanen!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Ya, hapus!',
+        cancelButtonText: 'Batal'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = '/delete/' + nik;
+        }
+    });
+}
+</script>
+
+</body>
+</html>

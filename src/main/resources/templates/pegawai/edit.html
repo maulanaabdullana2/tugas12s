@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Duralux || Edit Pegawai</title>
+    <base th:href="@{/}">
+
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/vendors/css/vendors.min.css" />
+    <link rel="stylesheet" href="assets/css/theme.min.css" />
+</head>
+
+<body>
+    <div th:replace="layout/sidebar :: common-sidebar"></div>
+    <div th:replace="layout/header :: common-header"></div>
+
+    <main class="nxl-container">
+        <div class="nxl-content" th:fragment="common-editForm">
+            <div class="page-header">
+                <div class="page-header-left d-flex align-items-center">
+                    <div class="page-header-title">
+                        <h5 class="m-b-10">Dashboard</h5>
+                    </div>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item">Edit Pegawai</li>
+                    </ul>
+                </div>
+                <div class="page-header-right ms-auto">
+                    <div class="page-header-right-items">
+                        <div class="d-flex d-md-none">
+                            <a href="javascript:void(0)" class="page-header-right-close-toggle">
+                                <i class="feather-arrow-left me-2"></i>
+                                <span>Back</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="d-md-none d-flex align-items-center">
+                        <a href="javascript:void(0)" class="page-header-right-open-toggle">
+                            <i class="feather-align-right fs-20"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- [ page-header ] end -->
+            <!-- [ Main Content ] start -->
+            <!-- [ Main Content ] start -->
+            <div class="main-content">
+                <div class="row justify-content-center">
+                    <div class="col-xxl-6 col-xl-8 col-lg-9">
+                        <div class="card stretch stretch-full">
+
+                            <!-- CARD HEADER -->
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="feather-user-plus me-2"></i>Edit Pegawai
+                                </h5>
+                            </div>
+
+                            <!-- CARD BODY -->
+                            <div class="card-body">
+                                <form th:action="@{/update/{nik}(nik=${pegawai.nik})}" th:object="${pegawai}"
+                                    method="post">
+                                    <!-- NIK -->
+                                    <div class="mb-3">
+                                        <label class="form-label">NIK</label>
+                                        <input type="text" th:field="*{nik}" class="form-control"
+                                            placeholder="Masukkan NIK" maxlength="16" inputmode="numeric">
+
+                                        <div class="text-danger small" th:if="${#fields.hasErrors('nik')}"
+                                            th:errors="*{nik}">
+                                        </div>
+                                    </div>
+
+                                    <!-- NAMA LENGKAP -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Nama Lengkap</label>
+                                        <input type="text" th:field="*{namaLengkap}" class="form-control"
+                                            placeholder="Masukkan nama lengkap">
+
+                                        <div class="text-danger small" th:if="${#fields.hasErrors('namaLengkap')}"
+                                            th:errors="*{namaLengkap}">
+                                        </div>
+                                    </div>
+
+                                    <!-- JENIS KELAMIN (RADIO BUTTON) -->
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">Jenis Kelamin</label>
+
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" th:field="*{jenisKelamin}"
+                                                value="Laki-Laki">
+                                            <label class="form-check-label">Laki-laki</label>
+                                        </div>
+
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" th:field="*{jenisKelamin}"
+                                                value="Perempuan">
+                                            <label class="form-check-label">Perempuan</label>
+                                        </div>
+
+                                        <div class="text-danger small" th:if="${#fields.hasErrors('jenisKelamin')}"
+                                            th:errors="*{jenisKelamin}">
+                                        </div>
+                                    </div>
+
+                                    <!-- TANGGAL LAHIR -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Tanggal Lahir</label>
+                                        <input type="date" th:field="*{tanggalLahir}" class="form-control">
+
+                                        <div class="text-danger small" th:if="${#fields.hasErrors('tanggalLahir')}"
+                                            th:errors="*{tanggalLahir}">
+                                        </div>
+                                    </div>
+
+                                    <!-- ALAMAT -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Alamat</label>
+                                        <textarea th:field="*{alamat}" class="form-control" rows="3"></textarea>
+
+                                        <div class="text-danger small" th:if="${#fields.hasErrors('alamat')}"
+                                            th:errors="*{alamat}">
+                                        </div>
+                                    </div>
+
+                                    <!-- NEGARA (DROPDOWN) -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Negara</label>
+                                        <select th:field="*{negara}" class="form-select">
+                                            <option value="">-- Pilih Negara --</option>
+                                            <option th:each="n : ${daftarNegara}" th:value="${n}" th:text="${n}">
+                                            </option>
+                                        </select>
+
+                                        <div class="text-danger small" th:if="${#fields.hasErrors('negara')}"
+                                            th:errors="*{negara}">
+                                        </div>
+                                    </div>
+
+                                    <!-- BUTTON -->
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a th:href="@{/}" class="btn btn-light">Kembali</a>
+                                        <button type="submit" class="btn btn-primary">
+                                            Simpan
+                                        </button>
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ Main Content ] end -->
+
+        </div>
+
+        <div th:replace="layout/footer :: common-footer"></div>
+    </main>
+
+    <script src="assets/vendors/js/vendors.min.js"></script>
+    <script src="assets/js/common-init.min.js"></script>
+</body>
+
+</html>
